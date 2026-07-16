@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": "0.1.0",
+  "id": "restore_disordered_core",
+  "title": "Restaurar el Núcleo",
+  "description": "El flujo de energía de Ciudad Código rebota en ciclos. Nara te pide entrar al núcleo, ordenar instrucciones y liberar la ruta.",
+  "regionId": "code_city",
+  "giverNpcId": "nara",
+  "minigameId": "disordered_core"
+}

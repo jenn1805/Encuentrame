@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": "0.1.0",
+  "id": "logic_systems_emerging",
+  "minimumEvidenceCount": 2,
+  "signals": [
+    "explored_multiple_paths",
+    "persisted_after_failure",
+    "optimized_solution"
+  ],
+  "message": "Empiezan a aparecer señales de interés por resolver sistemas mediante lógica."
+}

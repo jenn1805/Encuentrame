@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": "0.1.0",
+  "id": "disordered_core",
+  "name": "El Núcleo Desordenado",
+  "templateType": "sequence_debugging",
+  "regionId": "code_city",
+  "questId": "restore_disordered_core",
+  "instructions": "Ordena las instrucciones, elimina el error y activa el núcleo cuando el flujo sea estable."
+}

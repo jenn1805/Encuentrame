@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": "0.1.0",
+  "id": "asteria",
+  "name": "Asteria",
+  "regionIds": [
+    "code_city"
+  ]
+}

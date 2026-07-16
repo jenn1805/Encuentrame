@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": "0.1.0",
+  "id": "code_city",
+  "name": "Ciudad Codigo",
+  "description": "Una ciudad de rutas luminosas donde cada sistema cuenta una historia sobre orden, error e iteracion.",
+  "initialExplorationState": "available",
+  "map": {
+    "x": 0.52,
+    "y": 0.46,
+    "size": 1.0,
+    "visualKind": "digital_city",
+    "routeTo": ["tower_algorithm"]
+  },
+  "npcIds": ["nara"],
+  "questIds": ["restore_disordered_core"],
+  "minigameIds": ["disordered_core"],
+  "evidenceTags": [
+    "logic",
+    "systems_thinking",
+    "persistence",
+    "strategy"
+  ],
+  "progressTrackers": [
+    "restore_disordered_core",
+    "disordered_core"
+  ]
+}

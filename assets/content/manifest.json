@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": "0.1.0",
+  "worldMap": "asteria",
+  "regions": ["code_city"],
+  "npcs": ["nara"],
+  "quests": ["restore_disordered_core"],
+  "minigames": ["disordered_core"]
+}

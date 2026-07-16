@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": "0.1.0",
+  "id": "nara",
+  "name": "Nara",
+  "regionId": "code_city",
+  "dialogue": {
+    "welcome": "Ciudad Código no está rota: está pensando en desorden.",
+    "quest": "El Núcleo Desordenado necesita una mente paciente. Ordena, prueba, corrige.",
+    "after_minigame": "No buscaste solo una respuesta. Seguiste el comportamiento del sistema.",
+    "after_compass": "La Brújula respondió a tu forma de explorar, no a una etiqueta."
+  }
+}
