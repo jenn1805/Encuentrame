@@ -25,7 +25,7 @@ class SaveCoordinator {
         visitedRegions: world.visitedRegions,
         acceptedQuests: quests.accepted,
         completedQuests: quests.completed,
-        completedMinigames: quests.completed.isEmpty ? {} : {'disordered_core'},
+        completedMinigames: _completedMinigamesFrom(bus.eventLog),
         illuminatedRoutes: world.illuminatedRoutes,
         compassMessage: compass.message,
         eventLog: bus.eventLog,
@@ -35,6 +35,18 @@ class SaveCoordinator {
     bus.dispatch(factory.create(GameEventTypes.saveCompleted, payload: {
       'schemaVersion': 1,
     }));
+  }
+
+  Set<String> _completedMinigamesFrom(List<GameEvent> events) {
+    return events
+        .where(
+          (event) =>
+              event.type == GameEventTypes.miniGameCompleted &&
+              event.payload['completed'] == true &&
+              event.payload['minigameId'] is String,
+        )
+        .map((event) => event.payload['minigameId']! as String)
+        .toSet();
   }
 }
 

@@ -12,6 +12,7 @@ class RegionContent {
     required this.minigameIds,
     required this.evidenceTags,
     required this.progressTrackers,
+    required this.zoneIds,
   });
 
   final String id;
@@ -24,6 +25,7 @@ class RegionContent {
   final List<String> minigameIds;
   final List<String> evidenceTags;
   final List<String> progressTrackers;
+  final List<String> zoneIds;
 
   factory RegionContent.fromJson(JsonMap json) => RegionContent(
         id: json['id']! as String,
@@ -34,6 +36,46 @@ class RegionContent {
         npcIds: List<String>.from(json['npcIds']! as List),
         questIds: List<String>.from(json['questIds']! as List),
         minigameIds: List<String>.from(json['minigameIds']! as List),
+        evidenceTags: List<String>.from(json['evidenceTags']! as List),
+        progressTrackers: List<String>.from(json['progressTrackers']! as List),
+        zoneIds: List<String>.from(json['zoneIds']! as List),
+      );
+}
+
+class WorldZoneContent {
+  const WorldZoneContent({
+    required this.id,
+    required this.regionId,
+    required this.name,
+    required this.description,
+    required this.initialExplorationState,
+    required this.questIds,
+    required this.minigameIds,
+    required this.npcIds,
+    required this.evidenceTags,
+    required this.progressTrackers,
+  });
+
+  final String id;
+  final String regionId;
+  final String name;
+  final String description;
+  final String initialExplorationState;
+  final List<String> questIds;
+  final List<String> minigameIds;
+  final List<String> npcIds;
+  final List<String> evidenceTags;
+  final List<String> progressTrackers;
+
+  factory WorldZoneContent.fromJson(JsonMap json) => WorldZoneContent(
+        id: json['id']! as String,
+        regionId: json['regionId']! as String,
+        name: json['name']! as String,
+        description: json['description']! as String,
+        initialExplorationState: json['initialExplorationState']! as String,
+        questIds: List<String>.from(json['questIds']! as List),
+        minigameIds: List<String>.from(json['minigameIds']! as List),
+        npcIds: List<String>.from(json['npcIds']! as List),
         evidenceTags: List<String>.from(json['evidenceTags']! as List),
         progressTrackers: List<String>.from(json['progressTrackers']! as List),
       );

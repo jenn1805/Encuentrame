@@ -3,6 +3,7 @@
   "contentVersion": "0.1.0",
   "worldMap": "asteria",
   "regions": ["code_city"],
+  "zones": ["code_city_core"],
   "npcs": ["nara"],
   "quests": ["restore_disordered_core"],
   "minigames": ["disordered_core"]

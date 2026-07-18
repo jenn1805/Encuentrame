@@ -31,6 +31,7 @@ flutter:
     - assets/content/manifest.json
     - assets/content/world_map.json
     - assets/content/regions/
+    - assets/content/zones/
     - assets/content/npcs/
     - assets/content/quests/
     - assets/content/minigames/

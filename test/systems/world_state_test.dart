@@ -34,4 +34,30 @@ void main() {
     expect(world.visitedRegions, contains(codeCity));
     expect(world.region(codeCity).progress, 1);
   });
+
+  test('WorldState can track zones with missions and minigames', () {
+    var world = WorldState.initial();
+
+    world = world.copyWith(
+      zones: {
+        'code_city_core': ZoneProgress.initial(
+          zoneId: 'code_city_core',
+          regionId: 'code_city',
+          explorationState: ExplorationState.available,
+          questIds: const ['restore_disordered_core'],
+          minigameIds: const ['disordered_core'],
+          npcIds: const ['nara'],
+          evidenceTags: const ['logic', 'persistence'],
+          progressTrackers: const ['restore_disordered_core', 'disordered_core'],
+        ),
+      },
+    );
+
+    final zone = world.zone('code_city_core');
+
+    expect(zone.explorationState, ExplorationState.available);
+    expect(zone.tracksQuest('restore_disordered_core'), isTrue);
+    expect(zone.tracksMinigame('disordered_core'), isTrue);
+    expect(world.zonesForRegion('code_city').single.zoneId, 'code_city_core');
+  });
 }

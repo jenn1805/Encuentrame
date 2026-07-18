@@ -9,6 +9,8 @@ abstract interface class ContentRepository {
   Future<WorldMapContent> getWorldMap();
   Future<List<RegionContent>> getWorldRegions();
   Future<RegionContent> getRegion(String id);
+  Future<WorldZoneContent> getZone(String id);
+  Future<List<WorldZoneContent>> getRegionZones(String regionId);
   Future<NpcContent> getNpc(String id);
   Future<QuestContent> getQuest(String id);
   Future<MinigameContent> getMinigame(String id);
@@ -36,6 +38,17 @@ class AssetContentRepository implements ContentRepository {
   @override
   Future<RegionContent> getRegion(String id) async {
     return RegionContent.fromJson(await _loadJson('assets/content/regions/$id.json'));
+  }
+
+  @override
+  Future<WorldZoneContent> getZone(String id) async {
+    return WorldZoneContent.fromJson(await _loadJson('assets/content/zones/$id.json'));
+  }
+
+  @override
+  Future<List<WorldZoneContent>> getRegionZones(String regionId) async {
+    final region = await getRegion(regionId);
+    return Future.wait(region.zoneIds.map(getZone));
   }
 
   @override

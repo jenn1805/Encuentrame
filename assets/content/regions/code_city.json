@@ -24,5 +24,8 @@
   "progressTrackers": [
     "restore_disordered_core",
     "disordered_core"
+  ],
+  "zoneIds": [
+    "code_city_core"
   ]
 }

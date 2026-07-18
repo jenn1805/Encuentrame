@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": "0.1.0",
+  "id": "code_city_core",
+  "regionId": "code_city",
+  "name": "Nucleo Central",
+  "description": "El centro de rutas de Ciudad Codigo. Aqui los errores no se esconden: giran en ciclos hasta que alguien aprende a leerlos.",
+  "initialExplorationState": "available",
+  "questIds": ["restore_disordered_core"],
+  "minigameIds": ["disordered_core"],
+  "npcIds": ["nara"],
+  "evidenceTags": [
+    "logic",
+    "debugging",
+    "systems_thinking",
+    "persistence"
+  ],
+  "progressTrackers": [
+    "restore_disordered_core",
+    "disordered_core"
+  ]
+}
