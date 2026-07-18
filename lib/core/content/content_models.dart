@@ -123,6 +123,22 @@ class WorldMapContent {
       );
 }
 
+class AsteriaContent {
+  const AsteriaContent({
+    required this.map,
+    required this.regions,
+    required this.zones,
+  });
+
+  final WorldMapContent map;
+  final List<RegionContent> regions;
+  final List<WorldZoneContent> zones;
+
+  List<WorldZoneContent> zonesForRegion(String regionId) {
+    return zones.where((zone) => zone.regionId == regionId).toList(growable: false);
+  }
+}
+
 class NpcContent {
   const NpcContent({
     required this.id,

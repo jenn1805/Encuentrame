@@ -26,6 +26,12 @@ class SaveCoordinator {
         acceptedQuests: quests.accepted,
         completedQuests: quests.completed,
         completedMinigames: _completedMinigamesFrom(bus.eventLog),
+        zoneStates: world.zones.map(
+          (zoneId, zone) => MapEntry(zoneId, zone.explorationState.name),
+        ),
+        zoneProgress: world.zones.map(
+          (zoneId, zone) => MapEntry(zoneId, zone.progress),
+        ),
         illuminatedRoutes: world.illuminatedRoutes,
         compassMessage: compass.message,
         eventLog: bus.eventLog,

@@ -8,6 +8,8 @@ void main() {
     final save = GameSave.empty().copyWith(
       visitedRegions: {'code_city'},
       acceptedQuests: {'restore_disordered_core'},
+      zoneStates: {'code_city_core': 'completed'},
+      zoneProgress: {'code_city_core': 1},
       compassMessage: 'La Brújula despierta.',
     );
 
@@ -16,6 +18,8 @@ void main() {
 
     expect(loaded.visitedRegions, contains('code_city'));
     expect(loaded.acceptedQuests, contains('restore_disordered_core'));
+    expect(loaded.zoneStates['code_city_core'], 'completed');
+    expect(loaded.zoneProgress['code_city_core'], 1);
     expect(loaded.compassMessage, 'La Brújula despierta.');
   });
 }

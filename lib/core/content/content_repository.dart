@@ -7,6 +7,7 @@ import 'content_models.dart';
 
 abstract interface class ContentRepository {
   Future<WorldMapContent> getWorldMap();
+  Future<AsteriaContent> getAsteriaContent();
   Future<List<RegionContent>> getWorldRegions();
   Future<RegionContent> getRegion(String id);
   Future<WorldZoneContent> getZone(String id);
@@ -27,6 +28,16 @@ class AssetContentRepository implements ContentRepository {
   @override
   Future<WorldMapContent> getWorldMap() async {
     return WorldMapContent.fromJson(await _loadJson('assets/content/world_map.json'));
+  }
+
+  @override
+  Future<AsteriaContent> getAsteriaContent() async {
+    final map = await getWorldMap();
+    final regions = await Future.wait(map.regionIds.map(getRegion));
+    final zones = await Future.wait(
+      regions.expand((region) => region.zoneIds).map(getZone),
+    );
+    return AsteriaContent(map: map, regions: regions, zones: zones);
   }
 
   @override

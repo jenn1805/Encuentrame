@@ -10,6 +10,7 @@ import '../../core/events/game_event.dart';
 import '../../systems/npcs/npc_memory.dart';
 import '../../systems/quests/quest_state.dart';
 import '../../systems/world/world_state.dart';
+import '../../systems/minigames/minigame_route_resolver.dart';
 import '../../ui/widgets/origen_panel.dart';
 
 class CodeCityScreen extends ConsumerStatefulWidget {
@@ -40,8 +41,9 @@ class _CodeCityScreenState extends ConsumerState<CodeCityScreen> {
     final repository = ref.read(contentRepositoryProvider);
     final region = await repository.getRegion('code_city');
     final zones = await repository.getRegionZones(region.id);
-    final nara = await repository.getNpc('nara');
-    final quest = await repository.getQuest('restore_disordered_core');
+    final primaryZone = zones.first;
+    final nara = await repository.getNpc(primaryZone.npcIds.first);
+    final quest = await repository.getQuest(primaryZone.questIds.first);
     return _CodeCityContent(region: region, zones: zones, nara: nara, quest: quest);
   }
 
@@ -50,8 +52,8 @@ class _CodeCityScreenState extends ConsumerState<CodeCityScreen> {
     final quests = ref.watch(questControllerProvider);
     final memory = ref.watch(npcMemoryControllerProvider);
     final world = ref.watch(worldControllerProvider);
-    final accepted = quests.accepted.contains('restore_disordered_core');
-    final completed = quests.completed.contains('restore_disordered_core');
+    final accepted = quests.accepted.isNotEmpty;
+    final completed = quests.completed.isNotEmpty;
 
     return Scaffold(
       appBar: AppBar(title: const Text('Ciudad Codigo')),
@@ -95,7 +97,9 @@ class _CodeCityScreenState extends ConsumerState<CodeCityScreen> {
                         accepted: accepted,
                         completed: completed,
                         onAcceptQuest: () => _acceptQuest(content.nara, content.quest),
-                        onEnterMinigame: () => context.go('/minigames/disordered-core'),
+                        onEnterMinigame: () => context.go(
+                          const MinigameRouteResolver().routeFor(zone.minigameIds.first),
+                        ),
                         onReturnToMap: () => context.go('/map'),
                       );
                     },

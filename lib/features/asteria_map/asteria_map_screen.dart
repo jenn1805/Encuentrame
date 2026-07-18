@@ -16,12 +16,12 @@ class AsteriaMapScreen extends ConsumerStatefulWidget {
 }
 
 class _AsteriaMapScreenState extends ConsumerState<AsteriaMapScreen> {
-  late final Future<List<RegionContent>> _regionsFuture;
+  late final Future<AsteriaContent> _asteriaFuture;
 
   @override
   void initState() {
     super.initState();
-    _regionsFuture = ref.read(contentRepositoryProvider).getWorldRegions();
+    _asteriaFuture = ref.read(contentRepositoryProvider).getAsteriaContent();
   }
 
   @override
@@ -39,17 +39,17 @@ class _AsteriaMapScreenState extends ConsumerState<AsteriaMapScreen> {
             const SizedBox(height: 16),
             Expanded(
               child: FutureBuilder(
-                future: _regionsFuture,
+                future: _asteriaFuture,
                 builder: (context, snapshot) {
                   if (!snapshot.hasData) {
                     return const Center(child: CircularProgressIndicator());
                   }
 
-                  final regions = snapshot.data!;
-                  _registerRegions(ref, regions);
+                  final asteria = snapshot.data!;
+                  _registerWorld(ref, asteria);
 
                   return AsteriaWorldCanvas(
-                    regions: regions,
+                    regions: asteria.regions,
                     onEnterRegion: (region) => context.go('/code-city'),
                   );
                 },
@@ -61,16 +61,28 @@ class _AsteriaMapScreenState extends ConsumerState<AsteriaMapScreen> {
     );
   }
 
-  void _registerRegions(WidgetRef ref, List<RegionContent> regions) {
+  void _registerWorld(WidgetRef ref, AsteriaContent asteria) {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       final controller = ref.read(worldControllerProvider.notifier);
-      for (final region in regions) {
+      for (final region in asteria.regions) {
         controller.registerRegion(
           regionId: region.id,
           explorationState: _explorationStateFromContent(region.initialExplorationState),
           questIds: region.questIds,
           npcIds: region.npcIds,
           evidenceTags: region.evidenceTags,
+        );
+      }
+      for (final zone in asteria.zones) {
+        controller.registerZone(
+          zoneId: zone.id,
+          regionId: zone.regionId,
+          explorationState: _explorationStateFromContent(zone.initialExplorationState),
+          questIds: zone.questIds,
+          minigameIds: zone.minigameIds,
+          npcIds: zone.npcIds,
+          evidenceTags: zone.evidenceTags,
+          progressTrackers: zone.progressTrackers,
         );
       }
     });

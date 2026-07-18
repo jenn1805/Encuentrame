@@ -9,19 +9,23 @@ class GameSave {
     required this.acceptedQuests,
     required this.completedQuests,
     required this.completedMinigames,
+    required this.zoneStates,
+    required this.zoneProgress,
     required this.illuminatedRoutes,
     required this.compassMessage,
     required this.eventLog,
   });
 
   factory GameSave.empty() => const GameSave(
-        schemaVersion: 1,
+        schemaVersion: 2,
         visitedRegions: {},
         acceptedQuests: {},
         completedQuests: {},
         completedMinigames: {},
+        zoneStates: {},
+        zoneProgress: {},
         illuminatedRoutes: {},
-        compassMessage: 'La Brújula duerme, esperando tus primeras señales.',
+        compassMessage: 'La Brujula duerme, esperando tus primeras senales.',
         eventLog: [],
       );
 
@@ -30,6 +34,8 @@ class GameSave {
   final Set<String> acceptedQuests;
   final Set<String> completedQuests;
   final Set<String> completedMinigames;
+  final Map<String, String> zoneStates;
+  final Map<String, double> zoneProgress;
   final Set<String> illuminatedRoutes;
   final String compassMessage;
   final List<GameEvent> eventLog;
@@ -39,6 +45,8 @@ class GameSave {
     Set<String>? acceptedQuests,
     Set<String>? completedQuests,
     Set<String>? completedMinigames,
+    Map<String, String>? zoneStates,
+    Map<String, double>? zoneProgress,
     Set<String>? illuminatedRoutes,
     String? compassMessage,
     List<GameEvent>? eventLog,
@@ -49,6 +57,8 @@ class GameSave {
       acceptedQuests: acceptedQuests ?? this.acceptedQuests,
       completedQuests: completedQuests ?? this.completedQuests,
       completedMinigames: completedMinigames ?? this.completedMinigames,
+      zoneStates: zoneStates ?? this.zoneStates,
+      zoneProgress: zoneProgress ?? this.zoneProgress,
       illuminatedRoutes: illuminatedRoutes ?? this.illuminatedRoutes,
       compassMessage: compassMessage ?? this.compassMessage,
       eventLog: eventLog ?? this.eventLog,
@@ -61,6 +71,8 @@ class GameSave {
         'acceptedQuests': acceptedQuests.toList(),
         'completedQuests': completedQuests.toList(),
         'completedMinigames': completedMinigames.toList(),
+        'zoneStates': zoneStates,
+        'zoneProgress': zoneProgress,
         'illuminatedRoutes': illuminatedRoutes.toList(),
         'compassMessage': compassMessage,
         'eventLog': eventLog.map((event) => event.toJson()).toList(),
@@ -72,6 +84,10 @@ class GameSave {
         acceptedQuests: Set<String>.from(json['acceptedQuests']! as List),
         completedQuests: Set<String>.from(json['completedQuests']! as List),
         completedMinigames: Set<String>.from(json['completedMinigames']! as List),
+        zoneStates: Map<String, String>.from((json['zoneStates'] as Map?) ?? const {}),
+        zoneProgress: ((json['zoneProgress'] as Map?) ?? const {}).map(
+          (key, value) => MapEntry(key as String, (value as num).toDouble()),
+        ),
         illuminatedRoutes: Set<String>.from(json['illuminatedRoutes']! as List),
         compassMessage: json['compassMessage']! as String,
         eventLog: (json['eventLog']! as List)
